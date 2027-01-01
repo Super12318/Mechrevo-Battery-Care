@@ -212,6 +212,17 @@ LIMIT_LABELS = {
     100: "恢复充满",
 }
 
+STATE_DIR = os.path.dirname(os.path.abspath(__file__))
+TARGET_FILE = os.path.join(STATE_DIR, "target_limit.txt")
+
+
+def _write_target(value):
+    try:
+        with open(TARGET_FILE, "w", encoding="utf-8") as f:
+            f.write(str(int(value)))
+    except Exception:
+        pass
+
 
 class App(ctk.CTk):
     def __init__(self):
@@ -653,14 +664,17 @@ class App(ctk.CTk):
         if p >= 100:
             fn = clear_limit
             pending = "正在恢复充满（清除限充）…"
+            _write_target(0)
         else:
             fn = lambda p=p: apply_limit(p)
             pending = f"正在写入 {p}% 并等待固件确认（约 10 秒）…"
+            _write_target(p)
         self._run(fn, pending)
 
     def on_cancel(self):
         if self._busy:
             return
+        _write_target(0)
         self._run(clear_limit, "正在恢复充满（清除限充）…")
 
 
