@@ -2,6 +2,8 @@
 
 > 给机械革命 / 同方（Uniwill）笔记本用的 **EC 硬件级充电上限工具**：设置 80% 后由 EC 门控停止充电，现代高 DPI 界面，并附带一个极轻量的登录守护进程，确保重启后限充仍然生效。
 
+**当前版本：v1.5**（2027-01-01）　[下载 Release](https://github.com/Super12318/Mechrevo-Battery-Care/releases/tag/v1.5)　[查看改版说明](CHANGELOG.md)
+
 ![界面截图](screenshot.png)
 
 ## 这是什么
@@ -95,6 +97,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install_startup.ps1
 | `install_startup.ps1` | 创建当前用户的登录启动快捷方式 |
 | `screenshot.png` | 界面截图 |
 | `requirements.txt` | Python 依赖 |
+| `CHANGELOG.md` | 版本更新记录与改版说明 |
 | `LICENSE` | MIT 许可证 |
 
 ## 上游与许可

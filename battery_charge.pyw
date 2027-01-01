@@ -174,6 +174,8 @@ import customtkinter as ctk
 ctk.set_appearance_mode("light")
 ctk.set_default_color_theme("blue")
 
+APP_VERSION = "1.5"
+
 FONT = "Microsoft YaHei UI"
 BG = "#F3F5FA"
 SURFACE = "#FFFFFF"
@@ -263,7 +265,7 @@ class App(ctk.CTk):
         brand = ctk.CTkFrame(side, fg_color="transparent")
         brand.grid(row=0, column=0, sticky="ew", padx=26, pady=(24, 0))
         ctk.CTkLabel(
-            brand, text="BATTERY CARE", text_color=SIDEBAR_ACCENT,
+            brand, text=f"BATTERY CARE  ·  v{APP_VERSION}", text_color=SIDEBAR_ACCENT,
             font=ctk.CTkFont(family="Bahnschrift", size=13, weight="bold"),
         ).pack(side="left")
         ctk.CTkLabel(
@@ -301,8 +303,8 @@ class App(ctk.CTk):
         features.grid(row=6, column=0, sticky="ew", padx=20, pady=(0, 18))
         features.grid_columnconfigure(1, weight=1)
         rows = [
-            ("01", "重启不丢失", "写入 EC 固件存储区"),
-            ("02", "无需后台驻留", "不需要守护进程或开机自启"),
+            ("01", "重启不丢失", "登录守护自动恢复门控"),
+            ("02", "后台轻量守护", "约 1 秒心跳，免管理员"),
             ("03", "随时可恢复", "一键清除上限，恢复 100%"),
         ]
         for i, (num, title, sub) in enumerate(rows):
@@ -352,7 +354,7 @@ class App(ctk.CTk):
         )
         self.badge.grid(row=0, column=1, rowspan=2, sticky="e")
         self.badge_label = ctk.CTkLabel(
-            self.badge, text="● 已写入固件", text_color=GREEN,
+            self.badge, text="● 限充保护中", text_color=GREEN,
             font=ctk.CTkFont(family=FONT, size=12, weight="bold"),
         )
         self.badge_label.pack(padx=16, pady=8)
@@ -542,9 +544,9 @@ class App(ctk.CTk):
             self.side_limit.configure(text=f"{limit}%", text_color=SIDEBAR_TEXT)
             self.side_bar.configure(progress_color="#818CF8")
             self.side_bar.set(max(0.0, min(1.0, limit / 100.0)))
-            self.side_caption.configure(text=f"已写入固件存储区\n实时上限 0x07B9 = 0x{limit:02X}")
+            self.side_caption.configure(text=f"EC 门控保持中\n实时上限 0x07B9 = 0x{limit:02X}")
             self.badge.configure(fg_color=GREEN_SOFT, border_color=GREEN_BORDER)
-            self.badge_label.configure(text="● 已写入固件", text_color=GREEN)
+            self.badge_label.configure(text="● 限充保护中", text_color=GREEN)
         else:
             self.side_limit.configure(text="未限制", text_color=AMBER)
             self.side_bar.configure(progress_color=AMBER)
